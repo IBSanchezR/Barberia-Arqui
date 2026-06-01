@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🪒 Barbería Clásica — Proyecto de Arquitectura de Software
 
 App web para gestionar una barbería: reservar citas, ver servicios y barberos,
@@ -97,3 +98,6 @@ Abre **http://localhost:3000** 🎉
 - **Frontend** → AWS Amplify o S3 + CloudFront.
 - **Backend** → ECS Fargate o Elastic Beanstalk.
 - **Base de datos** → Amazon RDS for PostgreSQL (poner `DB_SYNCHRONIZE=false` y usar migraciones).
+=======
+# Barberia-Arqui
+>>>>>>> cbf457bbcaa5a87dc8def874d15e8c805055763e
