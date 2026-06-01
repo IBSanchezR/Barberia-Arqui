@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^Set-Location \"c:\\\\Universidad\\\\7Semestre\\\\ARQUITECTURA DE SOFTWARE\\\\Parcial\\\\Barberia\\\\Proyecto-brandon-Arqui\\\\frontend\"; where\\.exe node; where\\.exe npm; node --version; npm --version; npm config get prefix$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0b"/>
+      <stop offset="1" stop-color="#16161a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9c46a"/>
+      <stop offset="1" stop-color="#b8862f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d4a843"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="660" fill="url(#bg)"/>
+  <text x="560" y="46" text-anchor="middle" font-size="26" font-weight="700" fill="#f4f4f5">Arquitectura Hexagonal — Sistema Barbería</text>
+  <text x="560" y="72" text-anchor="middle" font-size="14" fill="#a1a1aa">Ports &amp; Adapters · la dependencia siempre apunta hacia el dominio</text>
+
+  <!-- ===== Application ring hexagon ===== -->
+  <polygon points="415,213 585,213 670,360 585,507 415,507 330,360"
+           fill="#1b1b1f" stroke="#d4a843" stroke-width="2"/>
+  <text x="500" y="170" text-anchor="middle" font-size="15" font-weight="600" fill="#e9c46a">CAPA DE APLICACIÓN</text>
+  <text x="500" y="190" text-anchor="middle" font-size="11" fill="#a1a1aa">Casos de uso · orquestación</text>
+
+  <!-- ===== Domain hexagon ===== -->
+  <polygon points="452,278 548,278 595,360 548,442 452,442 405,360"
+           fill="url(#gold)" stroke="#e9c46a" stroke-width="2"/>
+  <text x="500" y="345" text-anchor="middle" font-size="16" font-weight="800" fill="#0a0a0b">DOMINIO</text>
+  <text x="500" y="366" text-anchor="middle" font-size="10.5" fill="#1b1b1f">Entidades · Reglas</text>
+  <text x="500" y="382" text-anchor="middle" font-size="10.5" fill="#1b1b1f">Puertos (interfaces)</text>
+
+  <!-- App use-case labels inside ring -->
+  <text x="500" y="240" text-anchor="middle" font-size="10.5" fill="#d4d4d8">Agendar · Confirmar · Cancelar</text>
+  <text x="500" y="480" text-anchor="middle" font-size="10.5" fill="#d4d4d8">Validar solapamientos</text>
+
+  <!-- ===== LEFT: Driving adapters (entrada) ===== -->
+  <text x="150" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="#e9c46a">ADAPTADORES DE ENTRADA</text>
+  <text x="150" y="168" text-anchor="middle" font-size="10.5" fill="#71717a">(driving)</text>
+
+  <rect x="40" y="200" width="220" height="74" rx="12" fill="#111113" stroke="#3f3f46"/>
+  <text x="150" y="230" text-anchor="middle" font-size="14" font-weight="600" fill="#f4f4f5">Frontend Web</text>
+  <text x="150" y="251" text-anchor="middle" font-size="11" fill="#a1a1aa">Next.js + React + Tailwind</text>
+
+  <rect x="40" y="300" width="220" height="74" rx="12" fill="#111113" stroke="#3f3f46"/>
+  <text x="150" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#f4f4f5">HTTP Controllers</text>
+  <text x="150" y="351" text-anchor="middle" font-size="11" fill="#a1a1aa">NestJS REST + DTOs</text>
+
+  <!-- arrows left -> in -->
+  <line x1="150" y1="274" x2="150" y2="300" stroke="#d4a843" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="260" y1="337" x2="404" y2="337" stroke="#d4a843" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="328" text-anchor="middle" font-size="10" fill="#71717a">REST/JSON</text>
+
+  <!-- ===== RIGHT: Driven adapters (salida) ===== -->
+  <text x="970" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="#e9c46a">ADAPTADORES DE SALIDA</text>
+  <text x="970" y="168" text-anchor="middle" font-size="10.5" fill="#71717a">(driven)</text>
+
+  <rect x="860" y="300" width="220" height="74" rx="12" fill="#111113" stroke="#3f3f46"/>
+  <text x="970" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#f4f4f5">TypeORM Repositories</text>
+  <text x="970" y="351" text-anchor="middle" font-size="11" fill="#a1a1aa">Implementan los puertos</text>
+
+  <rect x="860" y="420" width="220" height="74" rx="12" fill="#0f2a22" stroke="#2f7d63"/>
+  <text x="970" y="450" text-anchor="middle" font-size="14" font-weight="600" fill="#6ee7b7">PostgreSQL</text>
+  <text x="970" y="471" text-anchor="middle" font-size="11" fill="#a1a1aa">barbers · services · appointments</text>
+
+  <!-- arrows domain port -> repo (implements), repo -> db -->
+  <line x1="596" y1="337" x2="858" y2="337" stroke="#d4a843" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="725" y="328" text-anchor="middle" font-size="10" fill="#71717a">usa el puerto</text>
+  <line x1="970" y1="374" x2="970" y2="420" stroke="#d4a843" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1012" y="400" text-anchor="middle" font-size="10" fill="#71717a">SQL</text>
+
+  <!-- implements (dashed, infra depends on domain) -->
+  <line x1="858" y1="320" x2="600" y2="320" stroke="#52525b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="725" y="312" text-anchor="middle" font-size="9.5" fill="#52525b">implementa (depende →)</text>
+
+  <!-- legend -->
+  <rect x="40" y="560" width="1040" height="60" rx="10" fill="#111113" stroke="#27272c"/>
+  <circle cx="70" cy="582" r="7" fill="url(#gold)"/>
+  <text x="86" y="586" font-size="11.5" fill="#d4d4d8">Dominio: reglas de negocio puras, sin dependencias de frameworks.</text>
+  <rect x="70" y="600" width="14" height="6" rx="2" fill="#1b1b1f" stroke="#d4a843"/>
+  <text x="92" y="608" font-size="11.5" fill="#d4d4d8">Aplicación: casos de uso que coordinan el dominio mediante puertos.</text>
+  <rect x="560" y="575" width="14" height="12" rx="3" fill="#111113" stroke="#3f3f46"/>
+  <text x="582" y="585" font-size="11.5" fill="#d4d4d8">Adaptadores: detalles intercambiables (HTTP, TypeORM, Postgres).</text>
+  <text x="560" y="608" font-size="11.5" fill="#d4d4d8">Regla clave: el núcleo no conoce a los adaptadores; los adaptadores dependen del núcleo.</text>
+</svg>
